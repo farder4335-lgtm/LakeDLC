@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "rwcombat",
+  "version": "${version}",
+  "name": "RW Combat",
+  "description": "Dark purple combat information menu and target health HUD.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.rwcombat.client.RWCombatClient"] },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
