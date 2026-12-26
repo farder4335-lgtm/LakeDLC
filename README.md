@@ -13,6 +13,6 @@ Client-side starter project with a dark purple menu (Right Shift) and a target H
 This project does not automate attacks, attack through walls, or bypass server anti-cheat systems.
 
 ## Build
-The GitHub Actions workflow builds the mod with JDK 25 and Gradle 9.5.1. Download the `rw-combat` artifact from the successful workflow run.
+The GitHub Actions workflow builds the mod with JDK 25 and Gradle 9.5.1 on every push. Download the `rw-combat-fabric-26.2` artifact from the successful workflow run.
 
 The local Gradle build output is in `build/libs/`.
