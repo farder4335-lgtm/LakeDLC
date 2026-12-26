@@ -1,4 +1,7 @@
 {
   "key.category.rwcombat.main": "RW Combat",
-  "key.rwcombat.open_menu": "Open RW Combat menu"
+  "key.rwcombat.open_menu": "Open RW Combat menu",
+  "key.rwcombat.toggle_target_hud": "Toggle Target HUD",
+  "message.rwcombat.target_hud_on": "Target HUD enabled",
+  "message.rwcombat.target_hud_off": "Target HUD disabled"
 }

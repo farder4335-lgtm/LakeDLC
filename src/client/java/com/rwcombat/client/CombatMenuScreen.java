@@ -49,8 +49,11 @@ public final class CombatMenuScreen extends Screen {
             b.setMessage(rangeText());
         }).bounds(left + 108, top + gap * 5, 102, 20).build());
 
-        addRenderableWidget(Button.builder(Component.literal("Close"), b -> onClose())
+        addRenderableWidget(Button.builder(Component.literal("Move Target HUD"), b ->
+                minecraft.gui.setScreen(new HudMoveScreen(this)))
                 .bounds(left, top + gap * 6, buttonWidth, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Close"), b -> onClose())
+                .bounds(left, top + gap * 7, buttonWidth, 20).build());
     }
 
     private static Component toggleText(String name, boolean enabled) {
@@ -63,16 +66,17 @@ public final class CombatMenuScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         int left = this.width / 2 - 120;
         int top = this.height / 2 - 111;
         graphics.fill(left, top, left + 240, top + 292, 0xF0181424);
         graphics.fill(left, top, left + 240, top + 3, 0xFF9B5CFF);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         graphics.text(this.font, Component.literal("RW COMBAT"), left + 12, top + 10, 0xFFDCC5FF);
         graphics.text(this.font, Component.literal("Fabric 26.2  •  Right Shift"), left + 12, top + 24, 0xFFAA9ABF);
         graphics.text(this.font, Component.literal("HUD / VISUAL SETTINGS"), left + 12, top + 45, 0xFFB98BFF);
         graphics.text(this.font, Component.literal("Range: 1.0–6.0 blocks"), left + 12, top + 218, 0xFFB9A9CA);
-        graphics.text(this.font, Component.literal("Visual helper only; no automated attacks."), left + 12, top + 238, 0xFF8F849E);
+        graphics.text(this.font, Component.literal("H toggles HUD · Controls rebinds keys"), left + 12, top + 238, 0xFFB9A9CA);
+        graphics.text(this.font, Component.literal("No automated attacks."), left + 12, top + 258, 0xFF8F849E);
     }
 
     @Override

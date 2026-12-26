@@ -17,6 +17,7 @@ public final class RWCombatClient implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
             Identifier.fromNamespaceAndPath("rwcombat", "main"));
     private static KeyMapping openMenu;
+    private static KeyMapping toggleTargetHud;
 
     @Override
     public void onInitializeClient() {
@@ -26,11 +27,26 @@ public final class RWCombatClient implements ClientModInitializer {
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
                 CATEGORY
         ));
+        toggleTargetHud = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.rwcombat.toggle_target_hud",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_H,
+                CATEGORY
+        ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) {
                 if (client.player != null) {
                     client.gui.setScreen(new CombatMenuScreen());
+                }
+            }
+            while (toggleTargetHud.consumeClick()) {
+                CombatConfig.targetHud = !CombatConfig.targetHud;
+                if (client.player != null) {
+                    client.player.displayClientMessage(Component.translatable(
+                            CombatConfig.targetHud
+                                    ? "message.rwcombat.target_hud_on"
+                                    : "message.rwcombat.target_hud_off"), true);
                 }
             }
         });
@@ -46,8 +62,8 @@ public final class RWCombatClient implements ClientModInitializer {
         if (!(client.hitResult instanceof EntityHitResult hit) || !(hit.getEntity() instanceof LivingEntity target)) return;
         if (!target.isAlive() || client.player.distanceTo(target) > CombatConfig.targetRange) return;
 
-        int x = 12;
-        int y = 42;
+        int x = CombatConfig.hudX;
+        int y = CombatConfig.hudY;
         int width = 148;
         graphics.fill(x, y, x + width, y + 48, 0xE8171422);
         graphics.fill(x, y, x + width, y + 2, 0xFF9B5CFF);
