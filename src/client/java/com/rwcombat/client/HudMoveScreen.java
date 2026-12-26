@@ -2,13 +2,13 @@ package com.rwcombat.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import org.lwjgl.glfw.GLFW;
 
 public final class HudMoveScreen extends Screen {
     private final Screen parent;
     private boolean dragging;
-    private int dragOffsetX;
-    private int dragOffsetY;
 
     public HudMoveScreen(Screen parent) {
         super(Component.literal("Move Target HUD"));
@@ -36,36 +36,36 @@ public final class HudMoveScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         int x = CombatConfig.hudX;
         int y = CombatConfig.hudY;
-        if (button == 0 && mouseX >= x && mouseX <= x + 148 && mouseY >= y && mouseY <= y + 48) {
+        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT
+                && event.x() >= x && event.x() <= x + 148
+                && event.y() >= y && event.y() <= y + 48) {
             dragging = true;
-            dragOffsetX = (int) mouseX - x;
-            dragOffsetY = (int) mouseY - y;
             return true;
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-        if (dragging && button == 0) {
-            CombatConfig.hudX = Math.max(0, Math.min(width - 148, (int) mouseX - dragOffsetX));
-            CombatConfig.hudY = Math.max(0, Math.min(height - 48, (int) mouseY - dragOffsetY));
+    public boolean mouseDragged(MouseButtonEvent event, double deltaX, double deltaY) {
+        if (dragging && event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            CombatConfig.hudX = Math.max(0, Math.min(width - 148, CombatConfig.hudX + (int) Math.round(deltaX)));
+            CombatConfig.hudY = Math.max(0, Math.min(height - 48, CombatConfig.hudY + (int) Math.round(deltaY)));
             return true;
         }
-        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+        return super.mouseDragged(event, deltaX, deltaY);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (button == 0 && dragging) {
+    public boolean mouseReleased(MouseButtonEvent event) {
+        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT && dragging) {
             dragging = false;
             CombatConfig.saveHudPosition();
             return true;
         }
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(event);
     }
 
     @Override

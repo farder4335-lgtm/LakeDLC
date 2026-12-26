@@ -42,12 +42,10 @@ public final class RWCombatClient implements ClientModInitializer {
             }
             while (toggleTargetHud.consumeClick()) {
                 CombatConfig.targetHud = !CombatConfig.targetHud;
-                if (client.player != null) {
-                    client.player.displayClientMessage(Component.translatable(
-                            CombatConfig.targetHud
-                                    ? "message.rwcombat.target_hud_on"
-                                    : "message.rwcombat.target_hud_off"), true);
-                }
+                client.gui.hud.setOverlayMessage(Component.translatable(
+                        CombatConfig.targetHud
+                                ? "message.rwcombat.target_hud_on"
+                                : "message.rwcombat.target_hud_off"), false);
             }
         });
 
